@@ -1,0 +1,142 @@
+/* ========== Base ========== */
+:root{
+  --pink:#E91E63;
+  --purple:#9C27B0;
+  --orange:#FF6B35;
+  --teal:#00BCD4;
+  --ink:#0f172a;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  scroll-behavior:smooth;
+}
+
+/* Text selection */
+::selection{background:rgba(233,30,99,.25)}
+
+/* ========== Utilities that pair with Tailwind ========== */
+.gradient-bg{
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+}
+.text-gradient{
+  background:linear-gradient(90deg,var(--pink),var(--purple));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.glass-effect{
+  background:rgba(255,255,255,0.6);
+  backdrop-filter: blur(12px);
+}
+.hover-lift{
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.hover-lift:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px rgba(233,30,99,.15);
+}
+
+/* ========== Loading Screen ========== */
+#loading-screen{
+  opacity:1;
+  visibility:visible;
+  transition:opacity .5s ease, visibility .5s ease;
+}
+#loading-screen.hidden{
+  opacity:0; visibility:hidden;
+}
+
+/* ========== Header Nav underline ========== */
+.nav-link{position:relative; padding-bottom:4px}
+.nav-link .nav-underline{width:0}
+.nav-link:hover .nav-underline{width:100%}
+
+/* ========== Typing animation (Hero) ========== */
+.typing-animation{
+  position:relative;
+  white-space:nowrap;
+}
+.typing-animation::after{
+  content:"";
+  position:absolute;
+  right:-4px; top:50%; transform:translateY(-50%);
+  width:2px; height:1.2em; background:var(--pink);
+  animation:blink .7s step-end infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
+/* ========== Feature cards ========== */
+.feature-card{transform:translateZ(0)}
+.feature-card .feature-icon{filter:drop-shadow(0 6px 20px rgba(0,0,0,.15));}
+.feature-card:active{transform:scale(.99)}
+
+/* ========== Particles background ========== */
+#particles .particle{
+  position:absolute; border-radius:9999px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,255,255,0));
+  animation:float 6s ease-in-out infinite;
+  opacity:.7;
+}
+#particles .particle::after{
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  box-shadow:0 0 20px rgba(233,30,99,.35), 0 0 40px rgba(156,39,176,.25) inset;
+}
+@keyframes float{
+  0%,100%{ transform:translateY(0) translateX(0) }
+  50%{ transform:translateY(-12px) translateX(6px) }
+}
+.animate-float{ animation:float 4.8s ease-in-out infinite }
+
+/* ========== Extra keyframes (used by Tailwind extended names) ========== */
+@keyframes glow{
+  from { box-shadow:0 0 0 rgba(233,30,99,0.0)}
+  to   { box-shadow:0 0 25px rgba(233,30,99,0.35)}
+}
+@keyframes gradient-x{
+  0%{ background-position:0% 50% }
+  100%{ background-position:100% 50% }
+}
+@keyframes slideUp{
+  from{ opacity:0; transform:translateY(14px) }
+  to{ opacity:1; transform:translateY(0) }
+}
+@keyframes scaleIn{
+  from{ opacity:0; transform:scale(.96) }
+  to{ opacity:1; transform:scale(1) }
+}
+
+/* ========== Animated “Emergency” button pulse ========== */
+.emergency-pulse{
+  box-shadow:0 10px 25px rgba(239,68,68,.35);
+  animation:glow 1.8s ease-in-out infinite alternate;
+}
+
+/* ========== Map markers ========== */
+.zone-marker{
+  box-shadow:0 8px 18px rgba(0,0,0,.18);
+}
+.zone-marker:hover{box-shadow:0 12px 28px rgba(0,0,0,.24)}
+
+/* ========== Modal ========== */
+#zone-modal,#emergency-modal{
+  opacity:0; visibility:hidden; transition:opacity .25s ease, visibility .25s ease;
+}
+#zone-modal.show,#emergency-modal.show{ opacity:1; visibility:visible }
+#zone-modal .transform,#emergency-modal .transform{ transform:scale(.96) }
+#zone-modal.show .transform,#emergency-modal.show .transform{ transform:scale(1) }
+
+/* ========== Chat ========== */
+#chat-container::-webkit-scrollbar{width:8px}
+#chat-container::-webkit-scrollbar-thumb{background:#e5e7eb;border-radius:10px}
+
+/* ========== Footer icons hover ========== */
+footer button{ transition:transform .2s ease }
+footer button:hover{ transform:translateY(-2px) }
+
+/* ========== Accessibility focus ring complement ========== */
+:focus-visible{ outline:3px solid rgba(233,30,99,.55); outline-offset:3px }
+
+/* ========== Small niceties ========== */
+.feature-status{animation:pulse 2s infinite}

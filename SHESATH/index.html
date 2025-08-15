@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHE SATH - Empowering Women's Safety</title>
+    <!-- Favicon -->
+    <link rel="icon" href="https://placehold.co/32x32/E91E63/FFFFFF?text=SS" type="image/x-icon">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'empowerment-pink': '#E91E63',
+                        'empowerment-purple': '#9C27B0',
+                        'empowerment-orange': '#FF6B35',
+                        'empowerment-teal': '#00BCD4',
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'gradient-x': 'gradient-x 3s ease infinite',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'scale-in': 'scaleIn 0.5s ease-out',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 relative">
+
+    <!-- Animated Background Particles -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden" id="particles">
+        <div class="particle w-2 h-2 top-1/4 left-1/4" style="animation-delay: 0s;"></div>
+        <div class="particle w-3 h-3 top-3/4 right-1/4" style="animation-delay: 1s;"></div>
+        <div class="particle w-1 h-1 top-1/2 left-3/4" style="animation-delay: 2s;"></div>
+        <div class="particle w-2 h-2 top-1/3 right-1/3" style="animation-delay: 3s;"></div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 bg-gradient-to-br from-empowerment-pink to-empowerment-purple z-[9999] flex items-center justify-center">
+        <div class="text-center text-white">
+            <div class="w-20 h-20 border-4 border-white border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <h2 class="text-2xl font-bold">SHE SATH</h2>
+            <p class="text-sm opacity-80">Empowering Women's Safety</p>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 w-full z-50 glass-effect backdrop-blur-lg border-b border-pink-200">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center animate-pulse-slow">
+                        <span class="text-white font-bold text-xl">SS</span>
+                    </div>
+                    <a href="#" class="text-2xl md:text-3xl font-bold text-gradient tracking-tight">SHE SATH</a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#emergency" class="nav-link text-sm font-medium text-gray-700 hover:text-empowerment-pink transition-all duration-300 relative">
+                        Emergency
+                        <span class="nav-underline absolute -bottom-1 left-0 w-0 h-0.5 bg-empowerment-pink transition-all duration-300"></span>
+                    </a>
+                    <a href="#safety-map" class="nav-link text-sm font-medium text-gray-700 hover:text-empowerment-pink transition-all duration-300 relative">
+                        Safety Map
+                        <span class="nav-underline absolute -bottom-1 left-0 w-0 h-0.5 bg-empowerment-pink transition-all duration-300"></span>
+                    </a>
+                    <a href="#community" class="nav-link text-sm font-medium text-gray-700 hover:text-empowerment-pink transition-all duration-300 relative">
+                        Community
+                        <span class="nav-underline absolute -bottom-1 left-0 w-0 h-0.5 bg-empowerment-pink transition-all duration-300"></span>
+                    </a>
+                    <a href="#resources" class="nav-link text-sm font-medium text-gray-700 hover:text-empowerment-pink transition-all duration-300 relative">
+                        Resources
+                        <span class="nav-underline absolute -bottom-1 left-0 w-0 h-0.5 bg-empowerment-pink transition-all duration-300"></span>
+                    </a>
+                    <button class="bg-gradient-to-r from-empowerment-pink to-empowerment-purple text-white px-6 py-2 rounded-full font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                        Join Us
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-pink-50 transition-colors">
+                    <svg class="w-6 h-6 text-empowerment-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden absolute top-full left-0 right-0 glass-effect backdrop-blur-lg border-b border-pink-200 transform -translate-y-full opacity-0 transition-all duration-300">
+            <div class="container mx-auto px-6 py-6 space-y-4">
+                <a href="#emergency" class="block text-lg font-medium text-gray-700 hover:text-empowerment-pink transition-colors mobile-menu-link">Emergency</a>
+                <a href="#safety-map" class="block text-lg font-medium text-gray-700 hover:text-empowerment-pink transition-colors mobile-menu-link">Safety Map</a>
+                <a href="#community" class="block text-lg font-medium text-gray-700 hover:text-empowerment-pink transition-colors mobile-menu-link">Community</a>
+                <a href="#resources" class="block text-lg font-medium text-gray-700 hover:text-empowerment-pink transition-colors mobile-menu-link">Resources</a>
+                <button class="w-full bg-gradient-to-r from-empowerment-pink to-empowerment-purple text-white px-6 py-3 rounded-full font-semibold">
+                    Join Us
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+            <div class="container mx-auto px-6 z-10">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8 hero-content">
+                        <div class="inline-flex items-center bg-pink-100 text-empowerment-pink px-4 py-2 rounded-full text-sm font-semibold">
+                            <span class="w-2 h-2 bg-empowerment-pink rounded-full mr-2 animate-pulse"></span>
+                            Empowering Women Nationwide
+                        </div>
+                        
+                        <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                            <span class="text-gray-900">Your </span>
+                            <span class="text-gradient">Safety</span>
+                            <br>
+                            <span class="text-gray-900">Our </span>
+                            <span class="text-gradient typing-animation" id="typed-text">Strength</span>
+                        </h1>
+                        
+                        <p class="text-xl text-gray-600 max-w-lg leading-relaxed">
+                            SHE SATH is more than just a safety app - it's a movement. Join thousands of empowered women creating a safer world together.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button id="emergency-btn" class="emergency-pulse bg-red-500 hover:bg-red-600 text-white font-bold py-4 px-8 rounded-full shadow-xl transition-all duration-300 flex items-center justify-center space-x-2">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.772-1.333-2.68-1.333-3.452 0L3.464 17c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                                <span>Emergency Help</span>
+                            </button>
+                            <button id="explore-btn" class="bg-gradient-to-r from-empowerment-pink to-empowerment-purple text-white font-bold py-4 px-8 rounded-full shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
+                                Explore Features
+                            </button>
+                        </div>
+                        
+                        <!-- Stats -->
+                        <div class="grid grid-cols-3 gap-6 pt-8">
+                            <div class="text-center">
+                                <div class="stat-counter text-3xl font-bold mb-1" data-target="50000">0</div>
+                                <div class="text-gray-600 text-sm">Women Protected</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="stat-counter text-3xl font-bold mb-1" data-target="24">0</div>
+                                <div class="text-gray-600 text-sm">Hours Support</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="stat-counter text-3xl font-bold mb-1" data-target="100">0</div>
+                                <div class="text-gray-600 text-sm">Cities Covered</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hero Image/Illustration -->
+                    <div class="relative animate-float hero-image">
+                        <div class="w-full h-96 bg-gradient-to-br from-pink-200 to-purple-200 rounded-3xl shadow-2xl flex items-center justify-center relative overflow-hidden">
+                            <!-- Animated circles -->
+                            <div class="absolute top-10 left-10 w-20 h-20 bg-empowerment-pink opacity-20 rounded-full animate-pulse"></div>
+                            <div class="absolute bottom-10 right-10 w-16 h-16 bg-empowerment-purple opacity-20 rounded-full animate-bounce-slow"></div>
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                                <div class="text-8xl text-empowerment-pink opacity-60">👥</div>
+                            </div>
+                            <div class="absolute bottom-6 left-6 right-6 bg-white bg-opacity-80 backdrop-blur rounded-2xl p-4">
+                                <div class="text-center text-gray-700 font-semibold">Together We're Stronger</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Dashboard -->
+        <section id="features" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                        Empowerment <span class="text-gradient">Features</span>
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Every feature designed with you in mind - because your safety and empowerment matter
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Emergency Feature -->
+                    <div id="emergency" class="feature-card interactive-card bg-gradient-to-br from-red-500 to-pink-500 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden group cursor-pointer">
+                        <div class="feature-icon text-6xl mb-4">🚨</div>
+                        <h3 class="text-2xl font-bold mb-3">Instant Alert</h3>
+                        <p class="text-red-100 mb-6">One-tap emergency alert to authorities and trusted contacts with GPS location</p>
+                        <div class="absolute -top-4 -right-4 w-20 h-20 bg-white bg-opacity-10 rounded-full group-hover:scale-110 transition-transform duration-300"></div>
+                        <div class="feature-status hidden">
+                            <div class="bg-white bg-opacity-20 rounded-full p-2 inline-block animate-pulse">
+                                <div class="text-sm font-semibold">ACTIVATED</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Report Feature -->
+                    <div class="feature-card interactive-card bg-gradient-to-br from-purple-500 to-indigo-500 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden group cursor-pointer">
+                        <div class="feature-icon text-6xl mb-4">📝</div>
+                        <h3 class="text-2xl font-bold mb-3">Safe Reporting</h3>
+                        <p class="text-purple-100 mb-6">Anonymous incident reporting to build safer communities together</p>
+                        <div class="absolute -top-4 -right-4 w-20 h-20 bg-white bg-opacity-10 rounded-full group-hover:scale-110 transition-transform duration-300"></div>
+                        <button class="report-btn bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 transform hover:scale-105">
+                            Report Now
+                        </button>
+                    </div>
+                    
+                    <!-- Safety Map Feature -->
+                    <div class="feature-card interactive-card bg-gradient-to-br from-green-500 to-teal-500 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden group cursor-pointer">
+                        <div class="feature-icon text-6xl mb-4">🗺️</div>
+                        <h3 class="text-2xl font-bold mb-3">Smart Routes</h3>
+                        <p class="text-green-100 mb-6">AI-powered safety mapping with real-time route recommendations</p>
+                        <div class="absolute -top-4 -right-4 w-20 h-20 bg-white bg-opacity-10 rounded-full group-hover:scale-110 transition-transform duration-300"></div>
+                        <button class="map-btn bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 transform hover:scale-105">
+                            View Map
+                        </button>
+                    </div>
+                    
+                    <!-- Community Feature -->
+                    <div class="feature-card interactive-card bg-gradient-to-br from-orange-500 to-yellow-500 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden group cursor-pointer">
+                        <div class="feature-icon text-6xl mb-4">💬</div>
+                        <h3 class="text-2xl font-bold mb-3">Sister Circle</h3>
+                        <p class="text-orange-100 mb-6">Connect with empowered women in your community for support and strength</p>
+                        <div class="absolute -top-4 -right-4 w-20 h-20 bg-white bg-opacity-10 rounded-full group-hover:scale-110 transition-transform duration-300"></div>
+                        <button class="community-btn bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 transform hover:scale-105">
+                            Join Circle
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Safety Map -->
+        <section id="safety-map" class="py-20 bg-gradient-to-br from-purple-50 to-pink-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                        Live <span class="text-gradient">Safety Intelligence</span>
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Real-time community-powered safety mapping to help you navigate with confidence
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-3xl shadow-2xl p-8 hover-lift">
+                    <div class="grid lg:grid-cols-3 gap-8">
+                        <!-- Map Visualization -->
+                        <div class="lg:col-span-2">
+                            <div id="interactive-map" class="relative aspect-[4/3] bg-gradient-to-br from-green-100 to-blue-100 rounded-2xl overflow-hidden cursor-pointer">
+                                <!-- Interactive map placeholder -->
+                                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://placehold.co/800x600/F0FDF4/22C55E?text=Interactive+Safety+Map');">
+                                    <!-- Safe zones -->
+                                    <div class="zone-marker safe-zone absolute top-20 left-20 w-12 h-12 bg-green-500 rounded-full animate-pulse cursor-pointer hover:scale-110 transition-transform" data-zone="safe">
+                                        <div class="w-full h-full flex items-center justify-center text-white font-bold">✓</div>
+                                    </div>
+                                    
+                                    <!-- Warning zones -->
+                                    <div class="zone-marker warning-zone absolute top-40 right-32 w-12 h-12 bg-yellow-500 rounded-full animate-pulse cursor-pointer hover:scale-110 transition-transform" data-zone="warning">
+                                        <div class="w-full h-full flex items-center justify-center text-white font-bold">⚠</div>
+                                    </div>
+                                    
+                                    <!-- Emergency services -->
+                                    <div class="zone-marker service-zone absolute bottom-20 left-32 w-12 h-12 bg-blue-500 rounded-full animate-pulse cursor-pointer hover:scale-110 transition-transform" data-zone="service">
+                                        <div class="w-full h-full flex items-center justify-center text-white font-bold">+</div>
+                                    </div>
+                                    
+                                    <!-- Route line -->
+                                    <svg class="absolute inset-0 w-full h-full pointer-events-none">
+                                        <path d="M50 200 Q200 100 350 250" stroke="#E91E63" stroke-width="4" fill="none" stroke-dasharray="10,5" opacity="0.8">
+                                            <animate attributeName="stroke-dashoffset" values="0;20" dur="2s" repeatCount="indefinite"/>
+                                        </path>
+                                    </svg>
+                                </div>
+                                
+                                <!-- Map Legend -->
+                                <div class="absolute bottom-4 left-4 bg-white bg-opacity-90 backdrop-blur rounded-xl p-4 shadow-lg">
+                                    <h4 class="font-bold text-gray-800 mb-3">Safety Indicators</h4>
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex items-center">
+                                            <div class="w-4 h-4 bg-green-500 rounded-full mr-3"></div>
+                                            <span>Safe Zones</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <div class="w-4 h-4 bg-yellow-500 rounded-full mr-3"></div>
+                                            <span>Caution Areas</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <div class="w-4 h-4 bg-blue-500 rounded-full mr-3"></div>
+                                            <span>Emergency Services</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Map Controls & Info -->
+                        <div class="space-y-6">
+                            <div class="bg-gradient-to-br from-pink-50 to-purple-50 p-6 rounded-2xl">
+                                <h3 class="text-xl font-bold text-gray-900 mb-4">Route Planner</h3>
+                                <form id="route-form" class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">From</label>
+                                        <input type="text" id="from-input" placeholder="Current location" class="w-full p-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-empowerment-pink">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">To</label>
+                                        <input type="text" id="to-input" placeholder="Destination" class="w-full p-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-empowerment-pink">
+                                    </div>
+                                    <button type="submit" class="w-full bg-gradient-to-r from-empowerment-pink to-empowerment-purple text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all duration-300">
+                                        Find Safe Route
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <div class="bg-gradient-to-br from-green-50 to-teal-50 p-6 rounded-2xl">
+                                <h3 class="text-xl font-bold text-gray-900 mb-4">Live Updates</h3>
+                                <div id="live-updates" class="space-y-3 text-sm">
+                                    <!-- Updates will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Section -->
+        <section id="community" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                        Sister <span class="text-gradient">Circle</span>
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Connect, support, and empower each other in our safe community space
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-3xl shadow-2xl p-8">
+                    <div class="grid lg:grid-cols-3 gap-8">
+                        <!-- Chat Interface -->
+                        <div class="lg:col-span-2">
+                            <div id="chat-container" class="bg-gray-50 rounded-2xl p-6 h-96 overflow-y-auto border border-gray-200">
+                                <div id="chat-messages">
+                                    <!-- Chat messages will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <form id="chat-form" class="flex space-x-3">
+                                    <input type="text" id="chat-input" placeholder="Share your thoughts with the community..." class="flex-1 p-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-empowerment-pink">
+                                    <button type="submit" class="bg-gradient-to-r from-empowerment-pink to-empowerment-purple text-white p-4 rounded-xl hover:shadow-lg transition-all duration-300">
+                                        <svg class="w-6 h-6 transform rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                                        </svg>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <!-- Community Stats & Features -->
+                        <div class="space-y-6">
+                            <div class="bg-gradient-to-br from-pink-50 to-purple-50 p-6 rounded-2xl">
+                                <h3 class="text-xl font-bold text-gray-900 mb-4">Community Stats</h3>
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-gray-600">Active Members</span>
+                                        <span class="font-bold text-empowerment-pink">12,547</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-gray-600">Cities Connected</span>
+                                        <span class="font-bold text-empowerment-purple">89</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-gray-600">Support Given</span>
+                                        <span class="font-bold text-empowerment-orange">45,892</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gradient-to-br from-yellow-50 to-orange-50 p-6 rounded-2xl">
+                                <h3 class="text-xl font-bold text-gray-900 mb-4">Quick Actions</h3>
+                                <div class="space-y-3">
+                                    <button class="w-full bg-white shadow-md rounded-xl p-3 text-left hover:shadow-lg transition-all duration-300 flex items-center space-x-3">
+                                        <div class="text-2xl">🆘</div>
+                                        <div>
+                                            <div class="font-semibold">Request Help</div>
+                                            <div class="text-sm text-gray-600">Get immediate support</div>
+                                        </div>
+                                    </button>
+                                    <button class="w-full bg-white shadow-md rounded-xl p-3 text-left hover:shadow-lg transition-all duration-300 flex items-center space-x-3">
+                                        <div class="text-2xl">💪</div>
+                                        <div>
+                                            <div class="font-semibold">Offer Support</div>
+                                            <div class="text-sm text-gray-600">Help another sister</div>
+                                        </div>
+                                    </button>
+                                    <button class="w-full bg-white shadow-md rounded-xl p-3 text-left hover:shadow-lg transition-all duration-300 flex items-center space-x-3">
+                                        <div class="text-2xl">📚</div>
+                                        <div>
+                                            <div class="font-semibold">Resources</div>
+                                            <div class="text-sm text-gray-600">Access helpful guides</div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="py-20 bg-gradient-to-br from-indigo-50 to-purple-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                        Empowerment <span class="text-gradient">Resources</span>
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Knowledge is power. Access tools, guides, and support to strengthen yourself and your community.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Self Defense Guide -->
+                    <div class="resource-card bg-white rounded-3xl p-8 shadow-xl hover-lift cursor-pointer">
+                        <div class="text-6xl mb-6">🥋</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Self Defense</h3>
+                        <p class="text-gray-600 mb-6">Learn essential self-defense techniques and build confidence in any situation.</p>
+                        <button class="bg-gradient-to-r from-red-400 to-pink-400 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-300">
+                            Start Learning
+                        </button>
+                    </div>
+                    
+                    <!-- Legal Rights -->
+                    <div class="resource-card bg-white rounded-3xl p-8 shadow-xl hover-lift cursor-pointer">
+                        <div class="text-6xl mb-6">⚖️</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Legal Rights</h3>
+                        <p class="text-gray-600 mb-6">Know your rights and legal protections. Access to legal aid and guidance.</p>
+                        <button class="bg-gradient-to-r from-blue-400 to-indigo-400 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-300">
+                            Know Your Rights
+                        </button>
+                    </div>
+                    
+                    <!-- Mental Health -->
+                    <div class="resource-card bg-white rounded-3xl p-8 shadow-xl hover-lift cursor-pointer">
+                        <div class="text-6xl mb-6">🧠</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Mental Wellness</h3>
+                        <p class="text-gray-600 mb-6">Mental health resources, counseling support, and wellness practices.</p>
+                        <button class="bg-gradient-to-r from-green-400 to-teal-400 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-300">
+                            Find Support
+                        </button>
+                    </div>
+                    
+                    <!-- Emergency Contacts -->
+                    <div class="resource-card bg-white rounded-3xl p-8 shadow-xl hover-lift cursor-pointer">
+                        <div class="text-6xl mb-6">📞</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Emergency Contacts</h3>
+                        <p class="text-gray-600 mb-6">Quick access to helplines, police, and emergency services nationwide.</p>
+                        <button class="bg-gradient-to-r from-red-400 to-orange-400 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-300">
+                            View Contacts
+                        </button>
+                    </div>
+                    
+                    <!-- Career Support -->
+                    <div class="resource-card bg-white rounded-3xl p-8 shadow-xl hover-lift cursor-pointer">
+                        <div class="text-6xl mb-6">💼</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Career Growth</h3>
+                        <p class="text-gray-600 mb-6">Professional development, skill building, and career advancement resources.</p>
+                        <button class="bg-gradient-to-r from-purple-400 to-pink-400 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-300">
+                            Advance Career
+                        </button>
+                    </div>
+                    
+                    <!-- Financial Literacy -->
+                    <div class="resource-card bg-white rounded-3xl p-8 shadow-xl hover-lift cursor-pointer">
+                        <div class="text-6xl mb-6">💰</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Financial Freedom</h3>
+                        <p class="text-gray-600 mb-6">Financial planning, investment guidance, and economic empowerment tools.</p>
+                        <button class="bg-gradient-to-r from-yellow-400 to-orange-400 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-300">
+                            Build Wealth
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-16 rounded-t-3xl">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center">
+                            <span class="text-white font-bold text-2xl">SS</span>
+                        </div>
+                        <h3 class="text-3xl font-bold text-white">SHE SATH</h3>
+                    </div>
+                    <p class="text-lg text-gray-400 mb-6 max-w-md">
+                        Empowering women with technology, community, and strength. Together, we create a safer world for all.
+                    </p>
+                    <div class="flex space-x-4">
+                        <button class="w-12 h-12 bg-empowerment-pink rounded-full flex items-center justify-center hover:bg-empowerment-purple transition-colors duration-300">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </button>
+                        <button class="w-12 h-12 bg-empowerment-pink rounded-full flex items-center justify-center hover:bg-empowerment-purple transition-colors duration-300">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.347-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 23.994 12.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z"/></svg>
+                        </button>
+                        <button class="w-12 h-12 bg-empowerment-pink rounded-full flex items-center justify-center hover:bg-empowerment-purple transition-colors duration-300">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#emergency" class="text-gray-400 hover:text-white transition-colors duration-300">Emergency Help</a></li>
+                        <li><a href="#safety-map" class="text-gray-400 hover:text-white transition-colors duration-300">Safety Map</a></li>
+                        <li><a href="#community" class="text-gray-400 hover:text-white transition-colors duration-300">Community</a></li>
+                        <li><a href="#resources" class="text-gray-400 hover:text-white transition-colors duration-300">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-6">Support</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 SHE SATH. All rights reserved. Empowering women, strengthening communities.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Zone Info -->
+    <div id="zone-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[999] flex items-center justify-center hidden">
+        <div class="bg-white rounded-3xl p-8 max-w-md mx-4 transform scale-95 transition-transform duration-300">
+            <div id="zone-modal-content">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+            <button id="close-zone-modal" class="mt-6 w-full bg-gradient-to-r from-empowerment-pink to-empowerment-purple text-white py-3 rounded-xl font-semibold hover:shadow-lg transition-all duration-300">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal for Emergency -->
+    <div id="emergency-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[999] flex items-center justify-center hidden">
+        <div class="bg-white rounded-3xl p-8 max-w-md mx-4">
+            <div class="text-center">
+                <div class="text-6xl mb-4">🚨</div>
+                <h3 class="text-2xl font-bold text-red-600 mb-4">Emergency Activated!</h3>
+                <p class="text-gray-700 mb-6">Your location has been shared with emergency contacts and authorities. Help is on the way.</p>
+                <div class="space-y-3">
+                    <div class="bg-green-100 p-3 rounded-xl">
+                        <div class="font-semibold text-green-800">✓ Location Shared</div>
+                        <div class="text-sm text-green-700">GPS coordinates sent</div>
+                    </div>
+                    <div class="bg-blue-100 p-3 rounded-xl">
+                        <div class="font-semibold text-blue-800">✓ Contacts Notified</div>
+                        <div class="text-sm text-blue-700">3 emergency contacts alerted</div>
+                    </div>
+                    <div class="bg-yellow-100 p-3 rounded-xl">
+                        <div class="font-semibold text-yellow-800">⏳ Authorities Contacted</div>
+                        <div class="text-sm text-yellow-700">Emergency services dispatched</div>
+                    </div>
+                </div>
+            </div>
+            <button id="close-emergency-modal" class="mt-6 w-full bg-red-500 text-white py-3 rounded-xl font-semibold hover:bg-red-600 transition-all duration-300">
+                I'm Safe Now
+            </button>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
